@@ -1,0 +1,51 @@
+/*
+ * Ethias.be brand tokens — applied only when the app is rendered in embed mode
+ * (scoped via the `.ethias-embed` class on <html>). Override safely from the host
+ * AEM page by re-declaring any of these variables on `.ethias-embed`.
+ */
+.ethias-embed {
+  /* Ethias core palette (approx. ethias.be) */
+  --background: 0 0% 100%;
+  --foreground: 217 33% 17%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 217 33% 17%;
+
+  --primary: 22 100% 50%;        /* Ethias orange */
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 210 40% 96%;
+  --secondary-foreground: 217 33% 17%;
+
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 16% 47%;
+
+  --accent: 22 100% 50%;
+  --accent-foreground: 0 0% 100%;
+
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --ring: 22 100% 50%;
+
+  --radius: 0.375rem;            /* Ethias.be uses tighter radii */
+
+  --font-display: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Embed shell: transparent background so the AEM page color shows through. */
+.ethias-embed-shell {
+  background: transparent !important;
+  min-height: 0 !important;
+}
+.ethias-embed-shell .min-h-screen {
+  min-height: 0 !important;
+}
+/* Hide the sticky progress bar offset that assumed a fixed header existed. */
+.ethias-embed-shell .pt-24,
+.ethias-embed-shell .pt-20 {
+  padding-top: 1rem !important;
+}
+.ethias-embed-shell .top-16 {
+  top: 0 !important;
+}
