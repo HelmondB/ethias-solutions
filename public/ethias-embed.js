@@ -3,7 +3,7 @@
  *
  * Usage in AEM (HTL / plain HTML):
  *
- *   <script src="https://ethias-sol.moovizz.com/ethias-embed.js" defer></script>
+ *   <script src="https://ethias-sol.moovizz.tv/ethias-embed.js" defer></script>
  *   <ethias-embed module="configurateur"></ethias-embed>
  *
  * Attributes:

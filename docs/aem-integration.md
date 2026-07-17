@@ -8,7 +8,7 @@ Trois formats sont supportés, du plus simple au plus natif :
 2. **Web Component** `<ethias-embed>` (intégration plus "native", un seul `<script>` à charger).
 3. **Composant AEM dédié** (HTL + clientlibs) — recommandé en production, voir section dédiée.
 
-L'URL de base du site Ethias Solutions est `https://ethias-sol.moovizz.com` (à remplacer par le domaine custom le cas échéant).
+L'URL de base du site Ethias Solutions est `https://ethias-sol.moovizz.tv` (à remplacer par le domaine custom le cas échéant).
 
 ---
 
@@ -30,7 +30,7 @@ Snippet à coller dans un composant **Embed** AEM :
 ```html
 <iframe
   id="ethias-configurator"
-  src="https://ethias-sol.moovizz.com/embed/configurateur?returnUrl=https://www.ethias.be"
+  src="https://ethias-sol.moovizz.tv/embed/configurateur?returnUrl=https://www.ethias.be"
   style="width:100%;border:0;min-height:600px"
   title="Simulateur Ethias Solutions"
   allow="clipboard-write">
@@ -42,7 +42,7 @@ Snippet à coller dans un composant **Embed** AEM :
   window.addEventListener('message', function (e) {
     if (!e.data || e.data.source !== 'ethias-embed') return;
     // Optionnel mais recommandé : valider e.origin
-    // if (e.origin !== 'https://ethias-sol.moovizz.com') return;
+    // if (e.origin !== 'https://ethias-sol.moovizz.tv') return;
     switch (e.data.type) {
       case 'embed:resize':
         frame.style.height = (e.data.payload.height + 16) + 'px';
@@ -73,7 +73,7 @@ Snippet à coller dans un composant **Embed** AEM :
 Un seul script à charger, puis n'importe quelle balise `<ethias-embed>` dans la page AEM.
 
 ```html
-<script src="https://ethias-sol.moovizz.com/ethias-embed.js" defer></script>
+<script src="https://ethias-sol.moovizz.tv/ethias-embed.js" defer></script>
 
 <ethias-embed
   module="configurateur"
@@ -131,8 +131,8 @@ Squelette minimal d'un composant **`ethias-embed`** dans `apps/ethias/components
 ```
 
 - Dialog Touch UI : exposer `module` (select), `slug` (textfield, visible si module=solution), `returnUrl` (textfield).
-- Clientlib `ethias.embed` : déclarer une dépendance JS unique vers `https://ethias-sol.moovizz.com/ethias-embed.js` (ou héberger une copie dans la DAM si la politique sécurité l'exige).
-- CSP : autoriser `frame-src https://ethias-sol.moovizz.com` et `script-src` correspondant.
+- Clientlib `ethias.embed` : déclarer une dépendance JS unique vers `https://ethias-sol.moovizz.tv/ethias-embed.js` (ou héberger une copie dans la DAM si la politique sécurité l'exige).
+- CSP : autoriser `frame-src https://ethias-sol.moovizz.tv` et `script-src` correspondant.
 
 ---
 
@@ -188,7 +188,7 @@ iframe.contentWindow.postMessage({
 
 - **Validez `event.origin`** dans tous les handlers `message` côté AEM (allowlist du domaine Ethias Solutions).
 - Renseignez `return-url` / `?returnUrl=` pour que l'embed cible un origin précis plutôt que `*`.
-- CSP recommandé sur la page AEM : `frame-src 'self' https://ethias-sol.moovizz.com; script-src 'self' https://ethias-sol.moovizz.com`.
+- CSP recommandé sur la page AEM : `frame-src 'self' https://ethias-sol.moovizz.tv; script-src 'self' https://ethias-sol.moovizz.tv`.
 - L'embed n'utilise **aucun backend tiers** pour la soumission : le payload part par `postMessage` et c'est AEM/Adobe Forms qui orchestre l'envoi.
 
 ---
